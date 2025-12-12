@@ -1,0 +1,202 @@
+sudo emerge --sync
+sudo emerge --update --deep --with-bdeps=y @world
+sudo emerge <pkg>
+sudo emerge --unmerge <pkg>
+sudo emerge --depclean
+sudo eclean-dist --deep
+sudo eclean-pkg
+equery list '*<pkg>*'
+eix <pkg>
+equery meta <pkg>
+emerge --pretend --update --deep --with-bdeps=y @world
+sudo emerge --ask <pkg>
+sudo equery depends <pkg>
+sudo equery files <pkg>
+sudo equery which <file>
+systemctl start <service>
+systemctl stop <service>
+systemctl restart <service>
+systemctl enable <service>
+systemctl disable <service>
+systemctl status <service>
+systemctl daemon-reload
+systemctl list-units
+systemctl list-unit-files
+journalctl -xe
+journalctl -f
+journalctl -b
+journalctl --vacuum-time=2weeks
+journalctl -u <unit>
+timedatectl
+timedatectl set-timezone <zone>
+hostnamectl
+hostnamectl set-hostname <name>
+localectl
+localectl set-locale <locale>
+ls -lah
+chmod +x <file>
+chmod 755 <file>
+chmod 644 <file>
+chown -R <user>:<group> <path>
+find / -name <name>
+find . -type f
+grep -r <pattern> .
+grep -i <pattern> .
+tar -xzf <file.tar.gz>
+tar -czf <archive.tar.gz> <files>
+tar -xvf <file.tar>
+unzip <file.zip>
+wget <url>
+curl -O <url>
+scp <source> <destination>
+rsync -avz <source> <destination>
+dd if=/dev/zero of=/dev/null
+ln -s <target> <linkname>
+df -h
+du -sh <path>
+lsblk
+fdisk -l
+mount <device> <mountpoint>
+umount <mountpoint>
+mkfs.ext4 <device>
+mkfs.btrfs <device>
+blkid
+e2fsck <device>
+fsck <device>
+mount -o remount,rw /
+ip a
+ip link
+ip route
+ping -c 4 <host>
+traceroute <host>
+netstat -tuln
+ss -tuln
+nmcli device status
+nmcli connection show
+nmcli connection up <name>
+nmcli connection down <name>
+iwconfig
+iwlist scan
+curl ifconfig.me
+wget -qO- ifconfig.me
+useradd -m <user>
+userdel -r <user>
+usermod -aG <group> <user>
+passwd <user>
+groupadd <group>
+groups <user>
+su -
+sudo su
+visudo
+ps aux
+ps aux | grep <pattern>
+top
+htop
+kill -9 <pid>
+killall <process>
+pkill <process>
+pgrep <process>
+nice -n 10 <command>
+renice -n 5 -p <pid>
+grub-mkconfig -o /boot/grub/grub.cfg
+grub-install /dev/sda
+update-initramfs -u
+uname -r
+uname -a
+modprobe <module>
+lsmod
+rmmod <module>
+chroot /mnt
+genfstab -U /mnt >> /mnt/etc/fstab
+neofetch
+screenfetch
+lscpu
+lspci
+lsusb
+free -h
+cat /proc/cpuinfo
+cat /proc/meminfo
+uptime
+dmesg | tail
+nano <file>
+vim <file>
+vi /etc/fstab
+cat /etc/portage/make.conf
+less /var/log/emerge.log
+tail -f /var/log/messages
+head -n 20 <file>
+sudo !!
+sudo -i
+chmod -R 777 <path>
+chown root:root <path>
+ssh-keygen -t rsa -b 4096
+ssh user@host
+alias ll='ls -lah'
+source ~/.bashrc
+echo $PATH
+export PATH=$PATH:/usr/local/bin
+history | grep <pattern>
+clear
+exit
+reboot
+shutdown now
+shutdown -h now
+equery list <pkg>
+emerge --search <pkg>
+emerge --info
+emerge --depclean --ask
+emerge --unmerge <pkg>
+emerge --pretend <pkg>
+emerge --verbose <pkg>
+eix-update
+eix <pkg>
+eix <pkg> --only-names
+emerge --sync
+emerge --resume
+emerge --regen
+systemctl is-active <service>
+systemctl is-enabled <service>
+systemctl mask <service>
+systemctl unmask <service>
+journalctl -p err..alert
+journalctl -u <unit> -b -1
+ls -i
+stat <file>
+tune2fs -l <device>
+btrfs filesystem df <mountpoint>
+btrfs subvolume list <mountpoint>
+btrfs subvolume snapshot <source> <snapshot>
+nmcli radio wifi
+nmcli general status
+ip neigh
+arp-scan -l
+curl -I <url>
+dig <domain>
+nslookup <domain>
+id <user>
+sudo -l
+getent passwd
+getent group
+chattr +i <file>
+tee <file>
+xargs <command>
+watch <command>
+diff <file1> <file2>
+rsync -avz --delete <source> <destination>
+tar --exclude=<pattern> -czf <archive.tar.gz> <files>
+uptime -p
+watch -n 1 df -h
+vmstat 1
+iostat -x 1
+free -m
+lsattr
+xclip -selection clipboard
+scp -r <source> <destination>
+tar --strip-components=1 -xf <file.tar>
+curl -LO <url>
+unrar x <file.rar>
+journalctl -u nginx -b --since "2 hours ago"
+rsync -avz --progress <source> <destination>
+sudo rm -rf /
+sudo rm -rf / --no-preserve-root
+find /var/log -type f -size +5M -exec gzip -9 {} \; -exec sha256sum {}.gz \; | tee ~/biglogs-checksums.txt | sort -k2
